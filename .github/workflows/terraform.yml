@@ -152,7 +152,7 @@ jobs:
           terraform_version: "1.16.4"
           terraform_wrapper: false
       - name: Configure AWS credentials (OIDC, plan role)
-        uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
         with:
           role-to-assume: ${{ vars.PLAN_ROLE_ARN }}
           aws-region: eu-central-1
@@ -214,7 +214,7 @@ jobs:
           persist-credentials: false
       - name: Set up infracost
         if: steps.enabled.outputs.enabled == 'true'
-        uses: infracost/actions/setup@a5783eb98adc93aa7a0049fce0abb06fdd30770a # v5.0.1
+        uses: infracost/actions/setup@57439dfedd082925ec2ea437469312b772518f17 # v5.0.2
         with:
           api-key: ${{ secrets.INFRACOST_API_KEY }}
       - name: infracost breakdown and summary
